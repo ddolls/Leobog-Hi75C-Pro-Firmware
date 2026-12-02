@@ -1,0 +1,181 @@
+=== USB Device Descriptor (@0x2FDD, 18 bytes) ===
+  Raw Hex         : 12 01 00 02 00 00 00 08 8A 25 0C 01 00 08 01 02 00 01
+  bcdUSB          : 0x0200 (USB 2.0)
+  bMaxPacketSize0 : 8
+  idVendor        : 0x258A (SinoWealth)
+  idProduct       : 0x010C
+  bcdDevice       : 0x0800
+  iManufacturer   : 1 ("BY Tech")
+  iProduct        : 2 ("Gaming Keyboard")
+  iSerialNumber   : 0
+  bNumConfig      : 1
+
+=== USB Configuration Descriptor (@0x2FEF, 59 bytes) ===
+  Raw Hex         : 09 02 3B 00 02 01 00 A0 FA 09 04 00 00 01 03 01 01 00 09 21 11 01 00 01 22 43 00 07 05 81 03 08 00 01 09 04 01 00 01 03 00 00 00 09 21 11 01 00 01 22 F0 00 07 05 82 03 10 00 01
+  Interface 0     : HID Boot Keyboard (Class=0x03, SubClass=0x01, Protocol=0x01)
+    HID Desc      : bcdHID=0x0111, ReportDescLen=67 (@0x2EAA..0x2EED)
+    Endpoint 0x81 : Interrupt IN, MaxPacket=8, Interval=1ms (1000 Hz)
+  Interface 1     : HID NKRO / Media / Vendor / Mouse (Class=0x03, SubClass=0x00, Protocol=0x00)
+    HID Desc      : bcdHID=0x0111, ReportDescLen=240 (@0x2EED..0x2FDD)
+    Endpoint 0x82 : Interrupt IN, MaxPacket=16, Interval=1ms (1000 Hz)
+
+=== USB String Descriptors ===
+  LangID (@0x2EA6)       : 0x0409 (en-US)
+  String (@0x2E7A)       : "BY Tech"
+  String (@0x2E8B)       : "0001"
+  String (@0x2E95)       : "BY Tech"
+  String (@0x303C)       : "Gaming Keyboard"
+
+=== HID Report Descriptor 0 (Interface 0, 67 bytes @0x2EAA..0x2EED) ===
+  0x2EAA: 05 01          Usage Page Generic Desktop
+  0x2EAC: 09 06          Usage 0x06
+  0x2EAE: A1 01          Collection Application
+  0x2EB0: 05 07            Usage Page Keyboard/Keypad
+  0x2EB2: 19 E0            Usage Minimum 0xE0
+  0x2EB4: 29 E7            Usage Maximum 0xE7
+  0x2EB6: 15 00            Logical Minimum 0 (0x0)
+  0x2EB8: 25 01            Logical Maximum 1 (0x1)
+  0x2EBA: 95 08            Report Count 8 (0x8)
+  0x2EBC: 75 01            Report Size 1 (0x1)
+  0x2EBE: 81 02            Input (Data, Var, Abs) [0x02]
+  0x2EC0: 95 01            Report Count 1 (0x1)
+  0x2EC2: 75 08            Report Size 8 (0x8)
+  0x2EC4: 81 03            Input (Const, Var, Abs) [0x03]
+  0x2EC6: 95 06            Report Count 6 (0x6)
+  0x2EC8: 75 08            Report Size 8 (0x8)
+  0x2ECA: 15 00            Logical Minimum 0 (0x0)
+  0x2ECC: 26 FF 00         Logical Maximum 255 (0xFF)
+  0x2ECF: 05 07            Usage Page Keyboard/Keypad
+  0x2ED1: 19 00            Usage Minimum 0x00
+  0x2ED3: 2A FF 00         Usage Maximum 0xFF
+  0x2ED6: 81 00            Input (Data, Ary, Abs) [0x00]
+  0x2ED8: 25 01            Logical Maximum 1 (0x1)
+  0x2EDA: 95 05            Report Count 5 (0x5)
+  0x2EDC: 75 01            Report Size 1 (0x1)
+  0x2EDE: 05 08            Usage Page LEDs
+  0x2EE0: 19 01            Usage Minimum 0x01
+  0x2EE2: 29 05            Usage Maximum 0x05
+  0x2EE4: 91 02            Output (Data, Var, Abs) [0x02]
+  0x2EE6: 95 01            Report Count 1 (0x1)
+  0x2EE8: 75 03            Report Size 3 (0x3)
+  0x2EEA: 91 03            Output (Const, Var, Abs) [0x03]
+  0x2EEC: C0             End Collection 
+
+=== HID Report Descriptor 1 (Interface 1, 240 bytes @0x2EED..0x2FDD) ===
+  0x2EED: 06 01 00       Usage Page Generic Desktop
+  0x2EF0: 09 80          Usage 0x80
+  0x2EF2: A1 01          Collection Application
+  0x2EF4: 85 01            Report ID 1 (0x1)
+  0x2EF6: 19 81            Usage Minimum 0x81
+  0x2EF8: 29 83            Usage Maximum 0x83
+  0x2EFA: 15 00            Logical Minimum 0 (0x0)
+  0x2EFC: 25 01            Logical Maximum 1 (0x1)
+  0x2EFE: 95 03            Report Count 3 (0x3)
+  0x2F00: 75 01            Report Size 1 (0x1)
+  0x2F02: 81 02            Input (Data, Var, Abs) [0x02]
+  0x2F04: 95 01            Report Count 1 (0x1)
+  0x2F06: 75 05            Report Size 5 (0x5)
+  0x2F08: 81 01            Input (Const, Ary, Abs) [0x01]
+  0x2F0A: C0             End Collection 
+  0x2F0B: 05 0C          Usage Page Consumer
+  0x2F0D: 09 01          Usage 0x01
+  0x2F0F: A1 01          Collection Application
+  0x2F11: 85 02            Report ID 2 (0x2)
+  0x2F13: 19 00            Usage Minimum 0x00
+  0x2F15: 2A FF 02         Usage Maximum 0x2FF
+  0x2F18: 15 00            Logical Minimum 0 (0x0)
+  0x2F1A: 26 FF 7F         Logical Maximum 32767 (0x7FFF)
+  0x2F1D: 95 01            Report Count 1 (0x1)
+  0x2F1F: 75 10            Report Size 16 (0x10)
+  0x2F21: 81 00            Input (Data, Ary, Abs) [0x00]
+  0x2F23: C0             End Collection 
+  0x2F24: 06 00 FF       Usage Page 0xFF00
+  0x2F27: 09 01          Usage 0x01
+  0x2F29: A1 01          Collection Application
+  0x2F2B: 85 03            Report ID 3 (0x3)
+  0x2F2D: 15 00            Logical Minimum 0 (0x0)
+  0x2F2F: 26 FF 00         Logical Maximum 255 (0xFF)
+  0x2F32: 09 2F            Usage 0x2F
+  0x2F34: 75 08            Report Size 8 (0x8)
+  0x2F36: 95 03            Report Count 3 (0x3)
+  0x2F38: 81 02            Input (Data, Var, Abs) [0x02]
+  0x2F3A: C0             End Collection 
+  0x2F3B: 05 01          Usage Page Generic Desktop
+  0x2F3D: 09 06          Usage 0x06
+  0x2F3F: A1 01          Collection Application
+  0x2F41: 85 04            Report ID 4 (0x4)
+  0x2F43: 05 07            Usage Page Keyboard/Keypad
+  0x2F45: 19 04            Usage Minimum 0x04
+  0x2F47: 29 70            Usage Maximum 0x70
+  0x2F49: 15 00            Logical Minimum 0 (0x0)
+  0x2F4B: 25 01            Logical Maximum 1 (0x1)
+  0x2F4D: 75 01            Report Size 1 (0x1)
+  0x2F4F: 95 78            Report Count 120 (0x78)
+  0x2F51: 81 02            Input (Data, Var, Abs) [0x02]
+  0x2F53: C0             End Collection 
+  0x2F54: 06 00 FF       Usage Page 0xFF00
+  0x2F57: 09 01          Usage 0x01
+  0x2F59: A1 01          Collection Application
+  0x2F5B: 85 05            Report ID 5 (0x5)
+  0x2F5D: 15 00            Logical Minimum 0 (0x0)
+  0x2F5F: 26 FF 00         Logical Maximum 255 (0xFF)
+  0x2F62: 19 01            Usage Minimum 0x01
+  0x2F64: 29 02            Usage Maximum 0x02
+  0x2F66: 75 08            Report Size 8 (0x8)
+  0x2F68: 95 05            Report Count 5 (0x5)
+  0x2F6A: B1 02            Feature (Data, Var, Abs) [0x02]
+  0x2F6C: C0             End Collection 
+  0x2F6D: 06 00 FF       Usage Page 0xFF00
+  0x2F70: 09 01          Usage 0x01
+  0x2F72: A1 01          Collection Application
+  0x2F74: 85 06            Report ID 6 (0x6)
+  0x2F76: 15 00            Logical Minimum 0 (0x0)
+  0x2F78: 26 FF 00         Logical Maximum 255 (0xFF)
+  0x2F7B: 75 08            Report Size 8 (0x8)
+  0x2F7D: 95 07            Report Count 7 (0x7)
+  0x2F7F: 09 02            Usage 0x02
+  0x2F81: 81 00            Input (Data, Ary, Abs) [0x00]
+  0x2F83: 15 00            Logical Minimum 0 (0x0)
+  0x2F85: 26 FF 00         Logical Maximum 255 (0xFF)
+  0x2F88: 19 01            Usage Minimum 0x01
+  0x2F8A: 29 02            Usage Maximum 0x02
+  0x2F8C: 75 08            Report Size 8 (0x8)
+  0x2F8E: 96 07 02         Report Count 519 (0x207)
+  0x2F91: B1 02            Feature (Data, Var, Abs) [0x02]
+  0x2F93: C0             End Collection 
+  0x2F94: 05 01          Usage Page Generic Desktop
+  0x2F96: 09 02          Usage 0x02
+  0x2F98: A1 01          Collection Application
+  0x2F9A: 85 07            Report ID 7 (0x7)
+  0x2F9C: 09 01            Usage 0x01
+  0x2F9E: A1 00            Collection Physical
+  0x2FA0: 05 09              Usage Page Button
+  0x2FA2: 15 00              Logical Minimum 0 (0x0)
+  0x2FA4: 25 01              Logical Maximum 1 (0x1)
+  0x2FA6: 19 01              Usage Minimum 0x01
+  0x2FA8: 29 05              Usage Maximum 0x05
+  0x2FAA: 75 01              Report Size 1 (0x1)
+  0x2FAC: 95 05              Report Count 5 (0x5)
+  0x2FAE: 81 02              Input (Data, Var, Abs) [0x02]
+  0x2FB0: 95 03              Report Count 3 (0x3)
+  0x2FB2: 81 01              Input (Const, Ary, Abs) [0x01]
+  0x2FB4: 05 01              Usage Page Generic Desktop
+  0x2FB6: 16 00 80           Logical Minimum -32768 (0x8000)
+  0x2FB9: 26 FF 7F           Logical Maximum 32767 (0x7FFF)
+  0x2FBC: 09 30              Usage 0x30
+  0x2FBE: 09 31              Usage 0x31
+  0x2FC0: 75 10              Report Size 16 (0x10)
+  0x2FC2: 95 02              Report Count 2 (0x2)
+  0x2FC4: 81 06              Input (Data, Var, Rel) [0x06]
+  0x2FC6: 15 81              Logical Minimum -127 (0x81)
+  0x2FC8: 25 7F              Logical Maximum 127 (0x7F)
+  0x2FCA: 09 38              Usage 0x38
+  0x2FCC: 75 08              Report Size 8 (0x8)
+  0x2FCE: 95 01              Report Count 1 (0x1)
+  0x2FD0: 81 06              Input (Data, Var, Rel) [0x06]
+  0x2FD2: 05 0C              Usage Page Consumer
+  0x2FD4: 0A 38 02           Usage 0x238
+  0x2FD7: 95 01              Report Count 1 (0x1)
+  0x2FD9: 81 06              Input (Data, Var, Rel) [0x06]
+  0x2FDB: C0               End Collection 
+  0x2FDC: C0             End Collection 

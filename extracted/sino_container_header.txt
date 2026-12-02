@@ -1,0 +1,16 @@
+Source EXE        : LB Hi75C Pro 3.0-20250523.exe
+EXE Size          : 2146304 bytes
+EXE MD5           : ff823220c52029a75af24087b529fccb
+EXE SHA256        : 789b0de5076670cfa8ebd59e7cfea71e1eb6ec50dc518d838b2b95d2be419c26
+SINO Magic Offset : 0x18CD58
+Target VID        : 0x258A
+Target PID        : 0x010C
+Firmware Size     : 61440 bytes (0xF000)
+Payload Offset    : 0x18CD64 - 0x19BD64
+TEA Key Offset    : 0x19BD64
+TEA Key Bytes     : 2D E9 2F 61
+Encrypted MD5     : a0f6afec9800d8dc26ff96ac103f6617
+Encrypted SHA256  : dbbfe9de3463fcef685041e0c21dc5eaefb9bdd6ef90dbca82c2580da1a03cf0
+Decrypted MD5     : a61fbcb8241898832dcb00db7736db56
+Decrypted SHA256  : b58aac3fd9d9a0f837f72861b54394a1eb7d0250702b51475f29c11d05f9018e
+8051 Reset Vector : LJMP 0x9BC3

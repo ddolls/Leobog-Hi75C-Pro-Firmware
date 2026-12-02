@@ -1,0 +1,70 @@
+================================================================================
+Leobog Hi75C Pro Firmware Updater - x86 & USB HID Protocol Analysis
+Target Binary: LB Hi75C Pro 3.0-20250523.exe
+================================================================================
+
+1. Key x86 Functions in .text (ImageBase = 0x00400000)
+--------------------------------------------------------------------------------
+- 0x00406770 : CUpdateToolApp::InitInstance()
+  * Checks single-instance mutex "RunOnlyOneUpdateTools".
+  * Calls GetModuleFileNameW() + _wfopen(path, "rb") on itself (0x00406ACE..0x00406AF9).
+  * Scans for 6-byte magic: 5A A5 53 49 4E 4F ("\x5a\xa5SINO") at 0x00406B10..0x00406B85.
+  * Reads 2-byte BE VID   -> [0x005CF404] (0x258A).
+  * Reads 2-byte BE PID   -> [0x005CF400] (0x010C).
+  * Reads 2-byte BE Size  -> [0x005CF3FC] (0xF000 = 61,440 bytes).
+  * Allocates buffer [0x005CF3F8], reads 0xF000 bytes, reads 4-byte TEA key, closes file.
+  * Calls 0x00403970 (TEA decrypt buffer in-place).
+  * Passes MCU string L"SH68F073系列MAINCHIP" at 0x00406C4F.
+
+- 0x00403970 : FirmwareBufferDecrypt(uint8_t *key4)
+  * Converts each 4-byte big-endian word in [0x005CF3F8] to host uint32.
+  * Processes each 8-byte pair (v0, v1) via 0x004038E0.
+  * Writes decrypted 32-bit words back in big-endian byte order.
+
+- 0x004038E0 : TEA_Decrypt_Block(uint32_t pair[2], uint8_t key[4])
+  * 32 rounds (esi = 0x20), initial sum = 0xC6ED3720.
+  * Each round:
+      v1 -= (((v0 >> 5) + key[3]) ^ ((v0 << 4) + key[2]) ^ (sum + v0))
+      v0 -= (((v1 >> 5) + key[1]) ^ ((v1 << 4) + key[0]) ^ (sum + v1))
+      sum += 0x61C89647   (i.e. sum -= 0x9E3769B9 mod 2^32)
+
+- 0x004084A0 : EnumerateHidDevices()
+  * Enumerates all HID interfaces via HidD_GetHidGuid / SetupDiGetClassDevsW /
+    SetupDiEnumDeviceInterfaces / SetupDiGetDeviceInterfaceDetailW.
+  * Queries HidD_GetAttributes & HidP_GetCaps:
+    1) Bootloader mode check:
+       VID == 0x0603, PID == 0x1020, UsagePage == 0xFF00
+       - FeatureReportByteLength == 0x0802 (2050 bytes) -> flash data endpoint list
+       - FeatureReportByteLength == 0x0006 (6 bytes)    -> control/command endpoint list
+    2) Application mode check:
+       VID == [0x005CF404] (0x258A), PID == [0x005CF400] (0x010C), UsagePage == 0xFF00
+       - Displays Attributes.VersionNumber formatted as "%0004x".
+       - Sends HidD_SetFeature: [0x05, 0x75, 0x00, ...] to enter ISP bootloader.
+
+- 0x00408CD0 : QueryBootloaderTimesLeft()
+  * On 6-byte bootloader handle:
+    - HidD_SetFeature(6B): 05 52 F0 FC 04 00
+    - HidD_GetFeature(6B): 05 72 ...
+    - Checks response[2] == 0x61 ('a'), maps response[5] bitmask to remaining
+      flash count (0xFF -> 8, 0x7F -> 7, ..., 0x01 -> 1, else 0).
+
+- 0x00401FE0 : FlashWorkerThread()
+  * Opens both bootloader HID handles (0x802-byte data handle & 0x06-byte ctrl handle).
+  * Step 1 - Erase (0x0040235B):
+    - HidD_SetFeature(6B) on ctrl handle: 05 45 45 45 45 45 ('E')
+    - Sleep(2000 ms) (0x004024EB)
+  * Step 2 - Program Flash via 0x00402AF0 (up to 5 retries):
+    - Sends 6B ctrl command: 05 57 <size_lo> <size_hi> 00 00 ('W')
+      For 0xF000 bytes: 05 57 00 F0 00 00.
+    - Sends 30 blocks (0x800 bytes each) via HidD_SetFeature(0x802B) on data handle:
+      [0x06, 0x77, <2048 bytes>] ('w')
+      NOTE: On block 0, payload[0] (the 8051 LJMP opcode 0x02 at 0x0000) is masked
+      to 0x00 (0x00402C67) so the chip remains in bootloader if interrupted.
+    - After all 30 blocks, re-sends 05 57 00 F0 00 00 on ctrl handle (0x00402D89)
+      and sends block 0 WITH the real payload[0] = 0x02 on data handle (0x00402DB1).
+  * Step 3 - Verify Read-Back via 0x00402810 (up to 10 retries):
+    - Sends 6B ctrl command: 05 52 <size_lo> <size_hi> 00 00 ('R')
+    - Reads 30 blocks via HidD_GetFeature(0x802B) with header [0x06, 0x72] ('r')
+      and compares byte-for-byte against decrypted firmware buffer.
+  * Step 4 - Reboot / Exit ISP (0x004026CD..0x004026E5):
+    - Sends HidD_SetFeature(6B) on ctrl handle: 05 55 55 55 55 55 ('U').

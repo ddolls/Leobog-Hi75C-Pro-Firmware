@@ -1,0 +1,75 @@
+=== PE File Summary ===
+File             : LB Hi75C Pro 3.0-20250523.exe
+Size             : 2146304 bytes
+MD5              : ff823220c52029a75af24087b529fccb
+SHA256           : 789b0de5076670cfa8ebd59e7cfea71e1eb6ec50dc518d838b2b95d2be419c26
+Machine          : 0x014C (x86 32-bit)
+Timestamp (UTC)  : 2025-02-27T00:10:31+00:00
+Subsystem        : 2 (Windows GUI)
+ImageBase        : 0x00400000
+AddressOfEntryPt : 0x0012FD08 (VA 0x0052FD08)
+
+=== Version Info ===
+  FileDescription   : Update Tool
+  FileVersion       : 1.0.0.1
+  InternalName      : Update Tool.exe
+  LegalCopyright    : Copyright (C) 2020
+  OriginalFilename  : Update Tool.exe
+  ProductName       : Update Tool
+  ProductVersion    : 1.0.0.1
+
+=== Sections ===
+  .text      VA=0x001000 VSize=0x15867D RawPtr=0x000400 RawSize=0x158800 Entropy=6.54
+  .rdata     VA=0x15A000 VSize=0x062508 RawPtr=0x158C00 RawSize=0x062600 Entropy=5.52
+  .data      VA=0x1BD000 VSize=0x017800 RawPtr=0x1BB200 RawSize=0x00BE00 Entropy=3.20
+  .rsrc      VA=0x1D5000 VSize=0x026B10 RawPtr=0x1C7000 RawSize=0x026C00 Entropy=3.88
+  .reloc     VA=0x1FC000 VSize=0x01E238 RawPtr=0x1EDC00 RawSize=0x01E400 Entropy=6.48
+
+=== Imported DLLs & Key Functions ===
+  SETUPAPI.dll (4 imports)
+    - SetupDiGetDeviceInterfaceDetailW
+    - SetupDiDestroyDeviceInfoList
+    - SetupDiEnumDeviceInterfaces
+    - SetupDiGetClassDevsW
+  HID.DLL (7 imports)
+    - HidD_GetFeature
+    - HidD_GetPreparsedData
+    - HidP_GetCaps
+    - HidD_FreePreparsedData
+    - HidD_GetHidGuid
+    - HidD_GetAttributes
+    - HidD_SetFeature
+  KERNEL32.dll (151 imports)
+  USER32.dll (223 imports)
+  GDI32.dll (99 imports)
+  MSIMG32.dll (2 imports)
+  WINSPOOL.DRV (3 imports)
+  ADVAPI32.dll (11 imports)
+    - RegSetValueExW
+    - RegEnumKeyExW
+    - RegEnumValueW
+    - RegQueryValueW
+    - RegEnumKeyW
+    - RegCloseKey
+    - RegDeleteValueW
+    - RegDeleteKeyW
+    - RegCreateKeyExW
+    - RegQueryValueExW
+    - RegOpenKeyExW
+  SHELL32.dll (9 imports)
+  COMCTL32.dll (1 imports)
+  SHLWAPI.dll (6 imports)
+    - PathFindFileNameW
+    - PathRemoveFileSpecW
+    - PathIsUNCW
+    - PathStripToRootW
+    - PathFindExtensionW
+    - StrFormatKBSizeW
+  UxTheme.dll (12 imports)
+  ole32.dll (34 imports)
+  OLEAUT32.dll (14 imports)
+  oledlg.dll (1 imports)
+  OLEACC.dll (3 imports)
+  gdiplus.dll (22 imports)
+  IMM32.dll (3 imports)
+  WINMM.dll (1 imports)
